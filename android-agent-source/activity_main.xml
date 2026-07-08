@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#0f0f1a">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="bKash Auto Agent"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:textColor="#ffffff"
+        android:layout_marginBottom="24dp" />
+
+    <EditText
+        android:id="@+id/etServerUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Server URL (http://IP:3000)"
+        android:textColor="#ffffff"
+        android:textColorHint="#888888"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etDeviceId"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Device ID (e.g. DEVICE_001)"
+        android:textColor="#ffffff"
+        android:textColorHint="#888888"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etBkashNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="bKash Number (e.g. 01712345678)"
+        android:textColor="#ffffff"
+        android:textColorHint="#888888"
+        android:inputType="phone"
+        android:layout_marginBottom="16dp" />
+
+    <EditText
+        android:id="@+id/etJwtToken"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Admin JWT Token"
+        android:textColor="#ffffff"
+        android:textColorHint="#888888"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnConnect"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#e2136e"
+        android:textColor="#ffffff"
+        android:text="Connect Agent"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#89b4fa"
+        android:textColor="#0f0f1a"
+        android:text="Enable Accessibility Settings" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status: OFFLINE"
+        android:textSize="18sp"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:textStyle="bold"
+        android:textColor="#f38ba8" />
+
+</LinearLayout>

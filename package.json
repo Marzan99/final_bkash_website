@@ -1,0 +1,30 @@
+{
+  "name": "bkash-automation-server",
+  "version": "1.0.0",
+  "description": "Distributed bKash Automation & Transaction Management System — Master Server",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "mysql -u root < db/schema.sql",
+    "device": "node tools/device-simulator.js",
+    "device:2": "node tools/device-simulator.js DEVICE_002 01812345678",
+    "device:3": "node tools/device-simulator.js DEVICE_003 01912345678"
+  },
+  "keywords": ["bkash", "automation", "socket.io", "transaction-queue"],
+  "author": "Marzanul Islam",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "winston": "^3.17.0"
+  }
+}

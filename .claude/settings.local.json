@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node -e \"const c=require\\('crypto'\\);console.log\\('PIN='+c.randomBytes\\(32\\).toString\\('hex'\\)\\);console.log\\('JWT='+c.randomBytes\\(48\\).toString\\('base64url'\\)\\);console.log\\('WH='+c.randomBytes\\(24\\).toString\\('base64url'\\)\\);\")",
+      "PowerShell($files = @\\(\"src\\\\server.js\",\"src\\\\config\\\\crypto.js\",\"src\\\\config\\\\database.js\",\"src\\\\controllers\\\\transaction.controller.js\",\"src\\\\controllers\\\\webhook.controller.js\",\"src\\\\workers\\\\transactionWorker.js\",\"src\\\\socket\\\\socketManager.js\",\"src\\\\routes\\\\device.routes.js\"\\); foreach \\($f in $files\\) { node --check $f; if \\($?\\) { Write-Output \"OK  $f\" } else { Write-Output \"FAIL $f\" } })",
+      "PowerShell(node -e \"require\\('dotenv'\\).config\\(\\); const mysql=require\\('mysql2/promise'\\); \\(async\\(\\)=>{ const c=await mysql.createConnection\\({host:'localhost',user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',multipleStatements:true}\\); const [dbs]=await c.query\\(\\\\\"SHOW DATABASES LIKE 'bkash_automation'\\\\\"\\); if\\(dbs.length===0\\){ console.log\\('DB does not exist yet'\\); } else { console.log\\('DB exists ?'\\); await c.query\\('USE bkash_automation'\\); const [cols]=await c.query\\(\\\\\"SHOW COLUMNS FROM transaction_queue LIKE 'encrypted_pin'\\\\\"\\); console.log\\('encrypted_pin column:', cols.length?'present ?':'MISSING'\\); const [t]=await c.query\\('SHOW TABLES'\\); console.log\\('tables:', t.map\\(r=>Object.values\\(r\\)[0]\\).join\\(', '\\)\\); } await c.end\\(\\); }\\)\\(\\).catch\\(e=>console.log\\('ERR',e.message\\)\\);\")",
+      "PowerShell(node \"C:\\\\Users\\\\Marzan\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\f--bkashnagad-website\\\\9cc1a387-43fd-443d-a403-8ac34b985df7\\\\scratchpad\\\\dbcheck.js\")",
+      "Bash(node --check src/controllers/transaction.controller.js)",
+      "Bash(node --check src/workers/transactionWorker.js)",
+      "Bash(node --check tools/device-simulator.js)",
+      "Bash(ls \"C:/xampp/mysql/bin/mysql.exe\" 2>/dev/null && echo \"FOUND xampp mysql\" || echo \"no xampp mysql at default path\"; which mysql 2>/dev/null || echo \"no mysql on PATH\")",
+      "Bash(node \"C:/Users/Marzan/AppData/Local/Temp/claude/F--bkashnagad-website/ef311814-40f6-4830-ac52-30aa4d069951/scratchpad/run-migration-002.js\")",
+      "Bash(node tools/get-token.js)",
+      "Bash(node \"C:/Users/Marzan/AppData/Local/Temp/claude/F--bkashnagad-website/ef311814-40f6-4830-ac52-30aa4d069951/scratchpad/run-migration-003.js\")",
+      "Bash(node -e ' *)",
+      "Bash(node --check src/controllers/webhook.controller.js)",
+      "Bash(node --check src/utils/smsParser.js)",
+      "Bash(node --check src/controllers/report.controller.js)",
+      "Bash(node --check src/routes/report.routes.js)",
+      "Bash(node --check src/server.js)",
+      "Bash(PORT=3999 TXN_WORKER_INTERVAL_MS=600000 node src/server.js)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3999/api/health)",
+      "Bash(curl -s -X POST http://localhost:3999/api/webhook/sms -H 'Content-Type: application/json' -H 'x-webhook-secret: __TRACKED_VAR__' -d '{\"from\":\"NAGAD\",\"bkashNumber\":\"01869220070\",\"deviceId\":\"DEVICE_001\",\"body\":\"Send Money Tk 150.00 to 01700000000 successful. Ref 12. Fee Tk 5.00. Balance Tk 500.00. TrxID NGD9988XYZ at 04/07/2026 11:20\"}')",
+      "Bash(curl -s -X POST http://localhost:3999/api/webhook/sms -H 'Content-Type: application/json' -H 'x-webhook-secret: __TRACKED_VAR__' -d '{\"from\":\"bKash\",\"bkashNumber\":\"01869220070\",\"deviceId\":\"DEVICE_001\",\"body\":\"Received Money Tk 300.00 from 01611111111 successful. Fee Tk 0.00. Balance Tk 800.00. TrxID BKR2244ABC at 04/07/2026 12:00\"}')",
+      "Bash(curl -s -H 'Authorization: Bearer __TRACKED_VAR__' http://localhost:3999/api/reports/stats)",
+      "PowerShell($p = Get-NetTCPConnection -LocalPort 3999 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty OwningProcess; if \\($p\\) { Stop-Process -Id $p -Force; \"Stopped test server \\(PID $p\\)\" } else { \"No server on 3999\" })",
+      "Bash(npm run *)",
+      "Bash(node \"C:/Users/Marzan/AppData/Local/Temp/claude/F--bkashnagad-website/ef311814-40f6-4830-ac52-30aa4d069951/scratchpad/fix-mismatched.js\")",
+      "Bash(node \"C:/Users/Marzan/AppData/Local/Temp/claude/F--bkashnagad-website/ef311814-40f6-4830-ac52-30aa4d069951/scratchpad/test-match.js\")",
+      "Bash(node --check src/controllers/auth.controller.js)",
+      "Bash(node --check src/routes/auth.routes.js)",
+      "Bash(node --check src/middleware/auth.js)",
+      "Read(//c/Program Files/Android/Android Studio/jbr/bin/**)",
+      "Read(//c/Program Files/**)",
+      "PowerShell(Write-Output \"JAVA_HOME=$env:JAVA_HOME\"; $cands = @\\(\"C:\\\\Program Files\\\\Android\\\\Android Studio\\\\jbr\\\\bin\\\\java.exe\",\"C:\\\\Program Files\\\\Android\\\\Android Studio1\\\\jbr\\\\bin\\\\java.exe\",\"C:\\\\Program Files\\\\Android\\\\Android Studio Preview\\\\jbr\\\\bin\\\\java.exe\",\"$env:LOCALAPPDATA\\\\Programs\\\\Android Studio\\\\jbr\\\\bin\\\\java.exe\",\"$env:LOCALAPPDATA\\\\JetBrains\\\\Toolbox\\\\apps\\\\android-studio\\\\jbr\\\\bin\\\\java.exe\"\\); foreach \\($c in $cands\\) { if \\(Test-Path $c\\) { Write-Output \"FOUND: $c\" } }; Write-Output \"--- searching Program Files for studio64.exe ---\"; Get-ChildItem \"C:\\\\Program Files\",\"C:\\\\Program Files \\(x86\\)\" -Filter \"studio64.exe\" -Recurse -Depth 3 -ErrorAction SilentlyContinue | Select-Object -First 3 -ExpandProperty FullName)",
+      "Read(//f/andriod_studio/jbr/bin/**)",
+      "Bash(F:/andriod_studio/jbr/bin/java.exe -version)",
+      "Bash(F:/andriod_studio/jbr/bin/keytool.exe -genkeypair -v -keystore F:/bkashnagad_website/android_simulator/app/bkash-agent-release.jks -alias bkashagent -keyalg RSA -keysize 2048 -validity 10000 -storepass bkashAgent2026 -keypass bkashAgent2026 -dname 'CN=bKash Agent, OU=Automation, O=bKash Agent, L=Dhaka, ST=Dhaka, C=BD')",
+      "Bash(JAVA_HOME=\"F:/andriod_studio/jbr\" ./gradlew :app:assembleRelease --no-daemon --console=plain)"
+    ]
+  }
+}
